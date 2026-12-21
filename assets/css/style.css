@@ -107,17 +107,19 @@ nav a:focus-visible {
     color: var(--text);
 }
 
-.badge {
-    display: inline-block;
+#track {
+    display: grid;
+    gap: 4px;
+    overflow-wrap: anywhere;
 }
 
-.badge img {
-    max-width: 100%;
-    filter: grayscale(1);
+#track:hover small,
+#track:focus-visible small {
+    color: var(--text);
 }
 
 .back:focus-visible,
-.badge:focus-visible {
+#track:focus-visible {
     outline: 1px dashed var(--text);
     outline-offset: 4px;
 }

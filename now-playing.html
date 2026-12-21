@@ -9,7 +9,7 @@
     <link rel="icon" href="assets/img/face.jpg">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap">
-    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 
 <body>
@@ -18,11 +18,26 @@
             <img src="assets/img/face.jpg" width="48" height="48" alt="">
             <h1>now playing</h1>
         </header>
-        <a class="badge" href="https://mhaire.net/lastfm"><img
-                src="https://badges.lastfm.workers.dev/last-played?user=micaharies&amp;style=for-the-badge&amp;color=blue&amp;label=Last%20Played"
-                alt="Last played track on last.fm"></a>
+        <a id="track" href="https://mhaire.net/lastfm">
+            <span id="song">see what's playing on last.fm</span>
+            <small id="artist"></small>
+        </a>
         <p><a class="back" href="https://mhaire.net">back</a></p>
     </main>
+    <script>
+        // Latest scrobble. If the request fails, the plain last.fm link stays.
+        fetch('https://lastfm-last-played.biancarosa.com.br/micaharies/latest-song')
+            .then(res => res.ok ? res.json() : Promise.reject(res.status))
+            .then(({ track }) => {
+                if (!track.name || !track.artist['#text']) return;
+                document.getElementById('song').textContent = track.name;
+                document.getElementById('artist').textContent = track.artist['#text'];
+                if (track['@attr']?.nowplaying !== 'true') {
+                    document.querySelector('h1').textContent = 'last played';
+                }
+            })
+            .catch(() => { });
+    </script>
 </body>
 
 </html>
