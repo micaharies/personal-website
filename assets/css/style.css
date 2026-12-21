@@ -33,6 +33,7 @@ body {
     min-height: 100vh;
     min-height: 100svh;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     padding: 32px 24px;
     background: var(--bg);
@@ -76,7 +77,15 @@ i {
     transition: border-color .15s;
 }
 
+nav span {
+    flex: none;
+}
+
 small {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: .85rem;
     color: var(--muted);
     transition: color .15s;
@@ -93,33 +102,6 @@ nav a:focus-visible small {
 }
 
 nav a:focus-visible {
-    outline: 1px dashed var(--text);
-    outline-offset: 4px;
-}
-
-/* now playing page */
-.back {
-    color: var(--muted);
-}
-
-.back:hover,
-.back:focus-visible {
-    color: var(--text);
-}
-
-#track {
-    display: grid;
-    gap: 4px;
-    overflow-wrap: anywhere;
-}
-
-#track:hover small,
-#track:focus-visible small {
-    color: var(--text);
-}
-
-.back:focus-visible,
-#track:focus-visible {
     outline: 1px dashed var(--text);
     outline-offset: 4px;
 }

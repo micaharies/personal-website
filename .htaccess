@@ -32,7 +32,8 @@ RedirectMatch (?i)^/resume-pdf/?$ https://mhaire.net/resume
 RedirectMatch (?i)^/linkedin/?$ https://www.linkedin.com/in/micah-haire/
 RedirectMatch (?i)^/li/?$ https://www.linkedin.com/in/micah-haire/
 RedirectMatch (?i)^/steam/?$ https://steamcommunity.com/id/micaharies/
-RedirectMatch (?i)^/np/?$ https://mhaire.net/now-playing/
+RedirectMatch (?i)^/np/?$ https://mhaire.net/
+RedirectMatch (?i)^/now-playing/?$ https://mhaire.net/
 RedirectMatch (?i)^/mail/?$ https://box.mhaire.net/mail/
 RedirectMatch (?i)^/free-vbucks/?$ https://youtu.be/sLR3hv_UEUU/
 RedirectMatch (?i)^/fortnite-hax/?$ https://youtu.be/-T4Eo9XJrmA?t=24

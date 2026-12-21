@@ -8,7 +8,7 @@
     <link rel="icon" href="assets/img/face.jpg">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap">
-    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 
 <body>
@@ -22,13 +22,27 @@
             <a href="https://mhaire.net/tw" target="_blank" rel="noopener"><span>twitter</span><i aria-hidden="true"></i><small>@micaharies1</small></a>
             <a href="https://mhaire.net/gh" target="_blank" rel="noopener"><span>github</span><i aria-hidden="true"></i><small>micaharies</small></a>
             <a href="https://mhaire.net/last" target="_blank" rel="noopener"><span>last.fm</span><i aria-hidden="true"></i><small>micaharies</small></a>
-            <a href="https://mhaire.net/np" target="_blank" rel="noopener"><span>now playing</span><i aria-hidden="true"></i><small>last played</small></a>
+            <a href="https://mhaire.net/last" target="_blank" rel="noopener"><span id="playing">now playing</span><i aria-hidden="true"></i><small id="song">see last.fm</small></a>
             <a href="https://mhaire.net/li" target="_blank" rel="noopener"><span>linkedin</span><i aria-hidden="true"></i><small>micah-haire</small></a>
             <a href="mailto:hey@mhaire.net"><span>inquiries</span><i aria-hidden="true"></i><small>hey@mhaire.net</small></a>
             <a href="https://mhaire.net/resume-pdf" target="_blank" rel="noopener"><span>resume</span><i aria-hidden="true"></i><small>pdf</small></a>
             <a href="https://mhaire.net/donate" target="_blank" rel="noopener"><span>donate</span><i aria-hidden="true"></i><small>$micaharies</small></a>
         </nav>
     </main>
+    <script>
+        // Latest scrobble. If the request fails, the row stays a plain last.fm link.
+        fetch('https://lastfm-last-played.biancarosa.com.br/micaharies/latest-song')
+            .then(res => res.ok ? res.json() : Promise.reject(res.status))
+            .then(({ track }) => {
+                if (!track.name || !track.artist['#text']) return;
+                const song = document.getElementById('song');
+                song.textContent = song.title = `${track.name} - ${track.artist['#text']}`;
+                if (track['@attr']?.nowplaying !== 'true') {
+                    document.getElementById('playing').textContent = 'last played';
+                }
+            })
+            .catch(() => { });
+    </script>
 </body>
 
 </html>
