@@ -105,3 +105,39 @@ nav a:focus-visible {
     outline: 1px dashed var(--text);
     outline-offset: 4px;
 }
+
+/* projects page */
+h2 {
+    margin: 24px 0 4px;
+    font-size: .85rem;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.back {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 8px 0;
+    color: var(--muted);
+}
+
+.back:hover,
+.back:focus-visible {
+    color: var(--text);
+}
+
+.back:focus-visible {
+    outline: 1px dashed var(--text);
+    outline-offset: 4px;
+}
+
+/* narrow phones: smaller type so rows fit without cutting off */
+@media (max-width: 380px) {
+    body {
+        font-size: .85rem;
+    }
+
+    small {
+        font-size: .75rem;
+    }
+}
