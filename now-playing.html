@@ -2,28 +2,27 @@
 <html lang="en">
 
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>now playing</title>
-    <link rel="stylesheet" href="assets/css/now-playing.css">
-    <link rel="icon" href="assets/img/avi.png">
     <meta name="robots" content="noindex">
+    <link rel="icon" href="assets/img/face.jpg">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 
 <body>
-    <div>
-        <a class="link" href="https://mhaire.net">back</a>
-    </div>
-    <div class="container">
-        <div class="content">
-            <div class="nowplaying">
-                <a href="https://mhaire.net/lastfm"><img
-                        src="https://badges.lastfm.workers.dev/last-played?user=micaharies&amp;style=for-the-badge&amp;color=blue&amp;label=Last%20Played"></a>
-            </div>
-        </div>
-    </div>
-
+    <main>
+        <header>
+            <img src="assets/img/face.jpg" width="48" height="48" alt="">
+            <h1>now playing</h1>
+        </header>
+        <a class="badge" href="https://mhaire.net/lastfm"><img
+                src="https://badges.lastfm.workers.dev/last-played?user=micaharies&amp;style=for-the-badge&amp;color=blue&amp;label=Last%20Played"
+                alt="Last played track on last.fm"></a>
+        <p><a class="back" href="https://mhaire.net">back</a></p>
+    </main>
 </body>
 
 </html>
